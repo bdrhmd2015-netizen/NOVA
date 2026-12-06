@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA | متجر الإكسسوارات الذكية</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --navy: #101b2d;
+    --teal: #27b9ad;
+    --cream: #f5f7f5;
+    --white: #ffffff;
+    --gray: #778493;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    line-height: 1.7;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 12px #0000000c;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: var(--navy);
+}
+
+.logo span {
+    color: var(--teal);
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav button {
+    border: none;
+    background: none;
+    font-size: 15px;
+    color: var(--navy);
+}
+
+nav button:hover {
+    color: var(--teal);
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn {
+    background: var(--teal);
+    color: var(--navy);
+    border: none;
+    padding: 11px 20px;
+    border-radius: 9px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.btn:hover {
+    opacity: .85;
+    transform: translateY(-2px);
+}
+
+.outline {
+    background: white;
+    border: 1px solid var(--teal);
+}
+
+.cart {
+    background: #e5f5f1;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.mobile-menu {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 25px;
+}
+
+/* PAGES */
+
+.page {
+    min-height: 70vh;
+}
+
+/* HOME */
+
+.container {
+    width: 88%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 75px 0;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.3;
+    margin: 15px 0;
+}
+
+.hero h1 span {
+    color: var(--teal);
+}
+
+.hero p {
+    color: var(--gray);
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.hero-art {
+    min-height: 350px;
+    background: linear-gradient(135deg, #17364b, #101b2d);
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-art .headphone {
+    font-size: 150px;
+    filter: drop-shadow(0 15px 15px #0005);
+}
+
+.hero-art small {
+    position: absolute;
+    bottom: 25px;
+    color: #a8e9df;
+    letter-spacing: 3px;
+}
+
+.section-title {
+    margin: 45px 0 25px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+}
+
+.section-title p {
+    color: var(--gray);
+}
+
+/* PRODUCTS */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    padding-bottom: 65px;
+}
+
+.product {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #00000008;
+    transition: .3s;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+}
+
+.product-image {
+    height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 90px;
+}
+
+.p1 { background: #dff6f1; }
+.p2 { background: #f4e9dc; }
+.p3 { background: #e8e8fa; }
+
+.product-info {
+    padding: 20px;
+}
+
+.product-info h3 {
+    margin-bottom: 7px;
+}
+
+.product-info p {
+    color: var(--gray);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.price {
+    font-weight: bold;
+}
+
+.add-cart {
+    background: #e5f5f1;
+    color: #168f86;
+    border: none;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.add-cart:hover {
+    background: var(--teal);
+    color: white;
+}
+
+/* ABOUT */
+
+.about {
+    background: var(--navy);
+    color: white;
+    padding: 45px;
+    border-radius: 20px;
+    margin-bottom: 65px;
+}
+
+.about h2 {
+    color: var(--teal);
+    margin-bottom: 12px;
+}
+
+.about p {
+    color: #c4d0d9;
+}
+
+/* LOGIN AND SIGNUP */
+
+.auth-container {
+    width: 90%;
+    max-width: 480px;
+    background: white;
+    margin: 65px auto;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px #0000000c;
+}
+
+.auth-container h2 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.auth-container .subtitle {
+    color: var(--gray);
+    margin-bottom: 25px;
+}
+
+.auth-container label {
+    display: block;
+    margin: 15px 0 6px;
+    font-weight: bold;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce4e5;
+    border-radius: 9px;
+    outline: none;
+    font-size: 15px;
+}
+
+.auth-container input:focus {
+    border-color: var(--teal);
+}
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-left: 65px;
+}
+
+.show-password {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: #168f86;
+    font-weight: bold;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 22px;
+    font-size: 16px;
+}
+
+.form-message {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #c34f4f;
+    font-weight: bold;
+}
+
+.success {
+    color: #168f86;
+}
+
+.switch {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.switch button {
+    border: none;
+    background: none;
+    color: #168f86;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--navy);
+    color: #c5d0d8;
+    padding: 25px;
+    text-align: center;
+    font-size: 13px;
+}
+
+footer span {
+    color: var(--teal);
+}
+
+/* MOBILE */
+
+@media(max-width: 750px) {
+
+    header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .header-actions {
+        margin-right: auto;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 40px 0;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-art {
+        min-height: 250px;
+    }
+
+    .about {
+        padding: 25px;
+    }
+
+    .auth-container {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">NOVA<span>.</span></div>
+
+    <button class="mobile-menu" id="menuButton">☰</button>
+
+    <nav id="navigation">
+        <button data-page="home">الرئيسية</button>
+        <button data-scroll="products">المنتجات</button>
+        <button data-scroll="about">من نحن</button>
+    </nav>
+
+    <div class="header-actions">
+
+        <span class="cart">
+            🛒 السلة: <b id="cartCount">0</b>
+        </span>
+
+        <button class="btn outline" id="loginNav"
+        data-page="login">دخول</button>
+
+        <button class="btn" id="signupNav"
+        data-page="signup">إنشاء حساب</button>
+
+        <span id="welcome" hidden></span>
+
+        <button class="btn outline" id="logoutBtn" hidden>
+            خروج
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- HOME PAGE -->
+
+<main id="homePage" class="page">
+
+    <section class="container hero">
+
+        <div>
+            <p style="color:#168f86;font-weight:bold">
+                تقنية أبسط. حياة أذكى.
+            </p>
+
+            <h1>
+                كل ما تحتاجه
+                <span>لتعيش بذكاء.</span>
+            </h1>
+
+            <p>
+                اكتشف مجموعة مختارة من الإكسسوارات والأجهزة الذكية
+                التي تجمع بين التصميم الأنيق والتجربة العملية.
+            </p>
+
+            <button class="btn" data-scroll="products">
+                اكتشف المنتجات ←
+            </button>
+        </div>
+
+        <div class="hero-art">
+            <div class="headphone">🎧</div>
+            <small>NOVA SMART TECHNOLOGY</small>
+        </div>
+
+    </section>
+
+
+    <section class="container" id="products">
+
+        <div class="section-title">
+            <h2>منتجاتنا المميزة</h2>
+            <p>اكتشف أحدث المنتجات من NOVA</p>
+        </div>
+
+        <div class="products">
+
+            <article class="product">
+
+                <div class="product-image p1">🎧</div>
+
+                <div class="product-info">
+
+                    <h3>سماعة NOVA Air</h3>
+
+                    <p>سماعة لاسلكية بصوت نقي وتصميم أنيق.</p>
+
+                    <div class="product-bottom">
+                        <span class="price">299 ر.س</span>
+
+                        <button class="add-cart"
+                        data-add-to-cart>
+                            + أضف للسلة
+                        </button>
+                    </div>
+
+                </div>
+            </article>
+
+
+            <article class="product">
+
+                <div class="product-image p2">⌚</div>
+
+                <div class="product-info">
+
+                    <h3>ساعة NOVA Fit</h3>
+
+                    <p>ساعة ذكية لمتابعة نشاطك اليومي.</p>
+
+                    <div class="product-bottom">
+                        <span class="price">429 ر.س</span>
+
+                        <button class="add-cart"
+                        data-add-to-cart>
+                            + أضف للسلة
+                        </button>
+                    </div>
+
+                </div>
+            </article>
+
+
+            <article class="product">
+
+                <div class="product-image p3">🔊</div>
+
+                <div class="product-info">
+
+                    <h3>مكبر NOVA Mini</h3>
+
+                    <p>صوت مميز في حجم صغير ومحمول.</p>
+
+                    <div class="product-bottom">
+                        <span class="price">189 ر.س</span>
+
+                        <button class="add-cart"
+                        data-add-to-cart>
+                            + أضف للسلة
+                        </button>
+                    </div>
+
+                </div>
+            </article>
+
+        </div>
+
+        <p id="cartMessage" class="success"></p>
+
+    </section>
+
+
+    <section class="container about" id="about">
+
+        <h2>من نحن؟</h2>
+
+        <p>
+            NOVA متجر إلكتروني تجريبي متخصص في الإكسسوارات
+            والأجهزة الذكية. نسعى إلى تقديم تجربة تسوق سهلة
+            تجمع بين التقنية والتصميم العصري.
+        </p>
+
+    </section>
+
+</main>
+
+
+<!-- LOGIN PAGE -->
+
+<section id="loginPage" class="page" hidden>
+
+    <div class="auth-container">
+
+        <h2>تسجيل الدخول</h2>
+
+        <p class="subtitle">
+            مرحبًا بك مجددًا في NOVA
+        </p>
+
+        <form id="loginForm">
+
+            <label>البريد الإلكتروني</label>
+
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="name@example.com"
+                required
+            >
+
+            <label>كلمة المرور</label>
+
+            <div class="password-box">
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="أدخل كلمة المرور"
+                    required
+                >
+
+                <button type="button"
+                class="show-password"
+                data-toggle="loginPassword">
+                    إظهار
+                </button>
+
+            </div>
+
+            <p id="loginMessage" class="form-message"></p>
+
+            <button type="submit" class="btn submit-btn">
+                تسجيل الدخول
+            </button>
+
+        </form>
+
+        <p class="switch">
+            ليس لديك حساب؟
+
+            <button data-page="signup">
+                إنشاء حساب جديد
+            </button>
+        </p>
+
+        <p class="switch">
+            <button data-page="home">العودة للرئيسية</button>
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- SIGNUP PAGE -->
+
+<section id="signupPage" class="page" hidden>
+
+    <div class="auth-container">
+
+        <h2>إنشاء حساب</h2>
+
+        <p class="subtitle">
+            انضم إلى عائلة NOVA
+        </p>
+
+        <form id="signupForm">
+
+            <label>الاسم الكامل</label>
+
+            <input
+                type="text"
+                id="signupName"
+                placeholder="اكتب اسمك"
+                required
+            >
+
+            <label>البريد الإلكتروني</label>
+
+            <input
+                type="email"
+                id="signupEmail"
+                placeholder="name@example.com"
+                required
+            >
+
+            <label>كلمة المرور</label>
+
+            <div class="password-box">
+
+                <input
+                    type="password"
+                    id="signupPassword"
+                    placeholder="8 أحرف على الأقل"
+                    required
+                >
+
+                <button type="button"
+                class="show-password"
+                data-toggle="signupPassword">
+                    إظهار
+                </button>
+
+            </div>
+
+            <label>تأكيد كلمة المرور</label>
+
+            <div class="password-box">
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="أعد كتابة كلمة المرور"
+                    required
+                >
+
+                <button type="button"
+                class="show-password"
+                data-toggle="confirmPassword">
+                    إظهار
+                </button>
+
+            </div>
+
+            <p id="signupMessage" class="form-message"></p>
+
+            <button type="submit" class="btn submit-btn">
+                إنشاء الحساب
+            </button>
+
+        </form>
+
+        <p class="switch">
+            لديك حساب بالفعل؟
+
+            <button data-page="login">
+                تسجيل الدخول
+            </button>
+        </p>
+
+        <p class="switch">
+            <button data-page="home">العودة للرئيسية</button>
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+    © 2026 <span>NOVA</span> - جميع الحقوق محفوظة
+</footer>
+
+
+<script>
+
+// PAGE NAVIGATION
+
+const pages = ["home", "login", "signup"];
+
+function showPage(page) {
+
+    pages.forEach(name => {
+        document.getElementById(name + "Page").hidden =
+            name !== page;
+    });
+
+    window.scrollTo(0, 0);
+
+    document.getElementById("navigation").classList.remove("open");
+}
+
+document.querySelectorAll("[data-page]").forEach(button => {
+
+    button.addEventListener("click", () => {
+        showPage(button.dataset.page);
+    });
+
+});
+
+document.querySelectorAll("[data-scroll]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        showPage("home");
+
+        setTimeout(() => {
+            document.getElementById(
+                button.dataset.scroll
+            ).scrollIntoView({ behavior: "smooth" });
+        }, 100);
+
+    });
+
+});
+
+
+// MOBILE MENU
+
+document.getElementById("menuButton").addEventListener("click", () => {
+
+    document.getElementById("navigation")
+        .classList.toggle("open");
+
+});
+
+
+// SHOPPING CART
+
+let cartCount = Number(
+    localStorage.getItem("novaCart") || 0
+);
+
+function updateCart() {
+
+    document.getElementById("cartCount").textContent =
+        cartCount;
+
+}
+
+updateCart();
+
+document.querySelectorAll("[data-add-to-cart]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        cartCount++;
+
+        localStorage.setItem("novaCart", cartCount);
+
+        updateCart();
+
+        document.getElementById("cartMessage").textContent =
+            "تمت إضافة المنتج إلى السلة بنجاح ✓";
+
+        button.textContent = "تمت الإضافة ✓";
+
+        setTimeout(() => {
+            button.textContent = "+ أضف للسلة";
+        }, 1000);
+
+    });
+
+});
+
+
+// PASSWORD SHOW / HIDE
+
+document.querySelectorAll("[data-toggle]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const field = document.getElementById(
+            button.dataset.toggle
+        );
+
+        if (field.type === "password") {
+
+            field.type = "text";
+            button.textContent = "إخفاء";
+
+        } else {
+
+            field.type = "password";
+            button.textContent = "إظهار";
+
+        }
+
+    });
+
+});
+
+
+// ACCOUNTS STORAGE
+
+function getAccounts() {
+
+    return JSON.parse(
+        localStorage.getItem("novaAccounts") || "[]"
+    );
+
+}
+
+function showMessage(id, message, success = false) {
+
+    const element = document.getElementById(id);
+
+    element.textContent = message;
+
+    element.className = success
+        ? "form-message success"
+        : "form-message";
+
+}
+
+
+// SIGN UP
+
+document.getElementById("signupForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("signupName")
+        .value.trim();
+
+    const email = document.getElementById("signupEmail")
+        .value.trim().toLowerCase();
+
+    const password = document.getElementById("signupPassword")
+        .value;
+
+    const confirm = document.getElementById("confirmPassword")
+        .value;
+
+    if (password.length < 8) {
+
+        return showMessage(
+            "signupMessage",
+            "كلمة المرور يجب أن تكون 8 أحرف على الأقل."
+        );
+
+    }
+
+    if (password !== confirm) {
+
+        return showMessage(
+            "signupMessage",
+            "كلمتا المرور غير متطابقتين."
+        );
+
+    }
+
+    const accounts = getAccounts();
+
+    if (accounts.some(account => account.email === email)) {
+
+        return showMessage(
+            "signupMessage",
+            "هذا البريد مسجل بالفعل."
+        );
+
+    }
+
+    accounts.push({
+        name: name,
+        email: email,
+        password: password
+    });
+
+    localStorage.setItem(
+        "novaAccounts",
+        JSON.stringify(accounts)
+    );
+
+    showMessage(
+        "signupMessage",
+        "تم إنشاء الحساب بنجاح! ✓",
+        true
+    );
+
+    document.getElementById("loginEmail").value = email;
+
+    this.reset();
+
+    setTimeout(() => {
+        showPage("login");
+    }, 1000);
+
+});
+
+
+// LOGIN
+
+document.getElementById("loginForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail")
+        .value.trim().toLowerCase();
+
+    const password = document.getElementById("loginPassword")
+        .value;
+
+    const accounts = getAccounts();
+
+    const account = accounts.find(user =>
+        user.email === email &&
+        user.password === password
+    );
+
+    if (!account) {
+
+        return showMessage(
+            "loginMessage",
+            "البريد الإلكتروني أو كلمة المرور غير صحيحة."
+        );
+
+    }
+
+    sessionStorage.setItem(
+        "novaUser",
+        JSON.stringify({
+            name: account.name,
+            email: account.email
+        })
+    );
+
+    showMessage(
+        "loginMessage",
+        "تم تسجيل الدخول بنجاح! ✓",
+        true
+    );
+
+    setTimeout(() => {
+        updateUser();
+        showPage("home");
+    }, 700);
+
+});
+
+
+// USER SESSION
+
+function updateUser() {
+
+    const user = JSON.parse(
+        sessionStorage.getItem("novaUser") || "null"
+    );
+
+    const loginNav = document.getElementById("loginNav");
+    const signupNav = document.getElementById("signupNav");
+    const welcome = document.getElementById("welcome");
+    const logout = document.getElementById("logoutBtn");
+
+    if (user) {
+
+        loginNav.hidden = true;
+        signupNav.hidden = true;
+
+        welcome.hidden = false;
+        logout.hidden = false;
+
+        welcome.textContent = "مرحبًا، " + user.name;
+
+    } else {
+
+        loginNav.hidden = false;
+        signupNav.hidden = false;
+
+        welcome.hidden = true;
+        logout.hidden = true;
+
+    }
+
+}
+
+updateUser();
+
+
+// LOGOUT
+
+document.getElementById("logoutBtn")
+.addEventListener("click", () => {
+
+    sessionStorage.removeItem("novaUser");
+
+    updateUser();
+
+    showPage("home");
+
+    alert("تم تسجيل الخروج بنجاح.");
+
+});
+
+</script>
+
+</body>
+</html>

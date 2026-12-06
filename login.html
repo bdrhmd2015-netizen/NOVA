@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOVA | تسجيل الدخول</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #101b2d;
+            --teal: #27b9ad;
+            --cream: #f5f7f5;
+            --white: #ffffff;
+            --gray: #778493;
+        }
+
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background: var(--cream);
+            color: var(--navy);
+            min-height: 100vh;
+        }
+
+        header {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px #00000010;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            color: var(--teal);
+        }
+
+        header a {
+            text-decoration: none;
+            color: var(--navy);
+            font-size: 14px;
+        }
+
+        .login-container {
+            width: 90%;
+            max-width: 450px;
+            background: white;
+            margin: 65px auto;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px #00000010;
+        }
+
+        .login-container h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 18px 0 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dce3e5;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        input:focus {
+            border-color: var(--teal);
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-left: 75px;
+        }
+
+        .show-btn {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #168f86;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 9px;
+            background: var(--teal);
+            color: var(--navy);
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .login-btn:hover {
+            background: var(--navy);
+            color: white;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .success {
+            color: #168f56;
+        }
+
+        .error {
+            color: #d44343;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 25px;
+            line-height: 2.5;
+            font-size: 14px;
+        }
+
+        .links a {
+            color: #168f86;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 60px;
+            font-size: 13px;
+        }
+
+        footer span {
+            color: var(--teal);
+        }
+
+        @media(max-width: 500px) {
+            .login-container {
+                padding: 25px;
+                margin: 40px auto;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            NOVA<span>.</span>
+        </div>
+
+        <a href="index.html">العودة للرئيسية ←</a>
+
+    </header>
+
+
+    <main>
+
+        <section class="login-container">
+
+            <h1>تسجيل الدخول</h1>
+
+            <p class="subtitle">
+                مرحبًا بك مجددًا في متجر NOVA
+            </p>
+
+
+            <form id="loginForm">
+
+                <label for="email">
+                    البريد الإلكتروني
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="name@example.com"
+                    required
+                >
+
+
+                <label for="password">
+                    كلمة المرور
+                </label>
+
+                <div class="password-box">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="أدخل كلمة المرور"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-btn"
+                        id="showPassword">
+                        إظهار
+                    </button>
+
+                </div>
+
+
+                <p id="message" class="message"></p>
+
+
+                <button type="submit" class="login-btn">
+                    تسجيل الدخول
+                </button>
+
+            </form>
+
+
+            <div class="links">
+
+                <p>
+                    ليس لديك حساب؟
+                    <a href="signup.html">
+                        إنشاء حساب جديد
+                    </a>
+                </p>
+
+                <p>
+                    <a href="index.html">
+                        العودة إلى الصفحة الرئيسية
+                    </a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        © 2026 <span>NOVA</span> - جميع الحقوق محفوظة
+
+    </footer>
+
+
+    <script>
+
+        // Show and hide password
+
+        const passwordInput =
+            document.getElementById("password");
+
+        const showPassword =
+            document.getElementById("showPassword");
+
+        showPassword.addEventListener("click", function() {
+
+            if (passwordInput.type === "password") {
+
+                passwordInput.type = "text";
+                showPassword.textContent = "إخفاء";
+
+            } else {
+
+                passwordInput.type = "password";
+                showPassword.textContent = "إظهار";
+
+            }
+
+        });
+
+
+        // Login validation
+
+        document.getElementById("loginForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const email = document.getElementById("email")
+                .value.trim().toLowerCase();
+
+            const password = passwordInput.value;
+
+            const message = document.getElementById("message");
+
+            const accounts = JSON.parse(
+                localStorage.getItem("novaAccounts") || "[]"
+            );
+
+            const user = accounts.find(function(account) {
+
+                return account.email === email &&
+                       account.password === password;
+
+            });
+
+            if (user) {
+
+                sessionStorage.setItem(
+                    "novaUser",
+                    JSON.stringify({
+                        name: user.name,
+                        email: user.email
+                    })
+                );
+
+                message.textContent =
+                    "تم تسجيل الدخول بنجاح!";
+
+                message.className = "message success";
+
+                setTimeout(function() {
+                    window.location.href = "index.html";
+                }, 1000);
+
+            } else {
+
+                message.textContent =
+                    "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+
+                message.className = "message error";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>S

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOVA | إنشاء حساب</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #101b2d;
+            --teal: #27b9ad;
+            --cream: #f5f7f5;
+            --white: #ffffff;
+            --gray: #778493;
+        }
+
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background: var(--cream);
+            color: var(--navy);
+            min-height: 100vh;
+        }
+
+        header {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px #00000010;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            color: var(--teal);
+        }
+
+        header a {
+            text-decoration: none;
+            color: var(--navy);
+        }
+
+        .signup-container {
+            width: 90%;
+            max-width: 480px;
+            background: white;
+            margin: 45px auto;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px #00000010;
+        }
+
+        h1 {
+            font-size: 29px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 16px 0 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce3e5;
+            border-radius: 9px;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--teal);
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-left: 75px;
+        }
+
+        .show-btn {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #168f86;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .signup-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 9px;
+            background: var(--teal);
+            color: var(--navy);
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .signup-btn:hover {
+            background: var(--navy);
+            color: white;
+        }
+
+        .message {
+            margin-top: 13px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .success {
+            color: #168f56;
+        }
+
+        .error {
+            color: #d44343;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 20px;
+            line-height: 2.5;
+            font-size: 14px;
+        }
+
+        .links a {
+            color: #168f86;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        footer {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 22px;
+            font-size: 13px;
+        }
+
+        footer span {
+            color: var(--teal);
+        }
+
+        @media(max-width: 500px) {
+            .signup-container {
+                padding: 25px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+            NOVA<span>.</span>
+        </div>
+
+        <a href="index.html">
+            العودة للرئيسية ←
+        </a>
+
+    </header>
+
+
+    <!-- SIGNUP FORM -->
+
+    <main>
+
+        <section class="signup-container">
+
+            <h1>إنشاء حساب جديد</h1>
+
+            <p class="subtitle">
+                انضم إلى عائلة NOVA وابدأ تجربة التسوق.
+            </p>
+
+
+            <form id="signupForm">
+
+                <label for="name">
+                    الاسم الكامل
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="أدخل اسمك الكامل"
+                    required
+                    minlength="2"
+                >
+
+
+                <label for="email">
+                    البريد الإلكتروني
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="name@example.com"
+                    required
+                >
+
+
+                <label for="password">
+                    كلمة المرور
+                </label>
+
+                <div class="password-box">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="8 أحرف على الأقل"
+                        minlength="8"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-btn"
+                        data-toggle="password">
+                        إظهار
+                    </button>
+
+                </div>
+
+
+                <label for="confirmPassword">
+                    تأكيد كلمة المرور
+                </label>
+
+                <div class="password-box">
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="أعد كتابة كلمة المرور"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-btn"
+                        data-toggle="confirmPassword">
+                        إظهار
+                    </button>
+
+                </div>
+
+
+                <p
+                    id="message"
+                    class="message"
+                    aria-live="polite">
+                </p>
+
+
+                <button
+                    type="submit"
+                    class="signup-btn">
+                    إنشاء الحساب
+                </button>
+
+            </form>
+
+
+            <div class="links">
+
+                <p>
+                    لديك حساب بالفعل؟
+                    <a href="login.html">
+                        تسجيل الدخول
+                    </a>
+                </p>
+
+                <p>
+                    <a href="index.html">
+                        العودة إلى الصفحة الرئيسية
+                    </a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 <span>NOVA</span> - جميع الحقوق محفوظة
+
+    </footer>
+
+
+    <script>
+
+        // Show and hide password
+
+        document.querySelectorAll("[data-toggle]")
+        .forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                const field = document.getElementById(
+                    button.dataset.toggle
+                );
+
+                if (field.type === "password") {
+
+                    field.type = "text";
+                    button.textContent = "إخفاء";
+
+                } else {
+
+                    field.type = "password";
+                    button.textContent = "إظهار";
+
+                }
+
+            });
+
+        });
+
+
+        // Account registration
+
+        document.getElementById("signupForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name")
+                .value.trim();
+
+            const email = document.getElementById("email")
+                .value.trim().toLowerCase();
+
+            const password = document.getElementById("password")
+                .value;
+
+            const confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+            const message = document.getElementById("message");
+
+
+            // Check password length
+
+            if (password.length < 8) {
+
+                message.textContent =
+                    "كلمة المرور يجب أن تتكون من 8 أحرف على الأقل.";
+
+                message.className = "message error";
+
+                return;
+
+            }
+
+
+            // Check password confirmation
+
+            if (password !== confirmPassword) {
+
+                message.textContent =
+                    "كلمتا المرور غير متطابقتين.";
+
+                message.className = "message error";
+
+                return;
+
+            }
+
+
+            // Get saved accounts
+
+            let accounts = JSON.parse(
+                localStorage.getItem("novaAccounts") || "[]"
+            );
+
+
+            // Check duplicate email
+
+            const existingAccount = accounts.find(
+                function(account) {
+                    return account.email === email;
+                }
+            );
+
+            if (existingAccount) {
+
+                message.textContent =
+                    "هذا البريد الإلكتروني مسجل بالفعل.";
+
+                message.className = "message error";
+
+                return;
+
+            }
+
+
+            // Save new account
+
+            const newAccount = {
+                name: name,
+                email: email,
+                password: password
+            };
+
+            accounts.push(newAccount);
+
+            localStorage.setItem(
+                "novaAccounts",
+                JSON.stringify(accounts)
+            );
+
+
+            // Success message
+
+            message.textContent =
+                "تم إنشاء الحساب بنجاح! سيتم تحويلك لتسجيل الدخول.";
+
+            message.className = "message success";
+
+
+            // Redirect to login page
+
+            setTimeout(function() {
+
+                window.location.href =
+                    "login.html";
+
+            }, 1500);
+
+        });
+
+    </script>
+
+</body>
+
+</html>
